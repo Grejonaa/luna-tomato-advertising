@@ -6,7 +6,6 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 sys.path.insert(0, str(PROJECT_ROOT))
-sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from problem_setup import get_problem
 from objective import print_evaluation
@@ -167,8 +166,8 @@ def main():
     print("\nFINAL SOLUTION VALIDATION")
     print("=========================")
 
-    output_dir = PROJECT_ROOT / "results" / "plots"
-    best_path = output_dir / "best_solution.npy"
+    output_dir = PROJECT_ROOT / "results" / "experiments"
+    best_path = PROJECT_ROOT / "results" / "plots" / "best_solution.npy"
 
     candidate = final_phase_result["best_solution"]
     candidate_obj, candidate_count, candidate_mse = udp.fitness(
