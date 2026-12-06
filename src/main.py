@@ -1,5 +1,6 @@
 
 import sys
+import numpy as np
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -161,14 +162,51 @@ def main():
             f"{result['runtime']:<10.2f}"
         )
 
-        # Save and visualize the best solution.
-    print("\nSAVING BEST SOLUTION")
-    print("====================")
+        
+    # Save only if the new candidate improves the official best solution.
+    print("\nFINAL SOLUTION VALIDATION")
+    print("=========================")
 
-    save_solution_visualization(
-    udp,
-    final_phase_result["best_solution"],
-    PROJECT_ROOT / "results" / "plots"
+    output_dir = PROJECT_ROOT / "results" / "plots"
+    best_path = output_dir / "best_solution.npy"
+
+    candidate = final_phase_result["best_solution"]
+    candidate_obj, candidate_count, candidate_mse = udp.fitness(
+        candidate, postprocess=True
     )
+
+    print(f"Candidate: {int(candidate_count)} spacecraft")
+    print(f"Candidate MSE: {float(candidate_mse):.12f}")
+
+    if best_path.exists():
+        current_best = np.load(best_path)
+        current_obj, current_count, current_mse = udp.fitness(
+            current_best, postprocess=True
+        )
+
+        current_feasible = float(current_mse) <= udp.mse_thresh
+        candidate_feasible = float(candidate_mse) <= udp.mse_thresh
+
+        should_save = (
+            candidate_feasible
+            and (
+                not current_feasible
+                or float(candidate_obj[0]) < float(current_obj[0])
+            )
+        )
+
+        print(
+            f"Existing best: {int(current_count)} spacecraft | "
+            f"MSE: {float(current_mse):.12f}"
+        )
+    else:
+        should_save = float(candidate_mse) <= udp.mse_thresh
+
+    if should_save:
+        save_solution_visualization(udp, candidate, output_dir)
+        print("Improved feasible solution saved.")
+    else:
+        print("Existing best solution preserved.")
+
 if __name__ == "__main__":
     main()
