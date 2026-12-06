@@ -1,4 +1,3 @@
-
 """Stage 1 simulated annealing for constructing a feasible baseline fleet."""
 
 from __future__ import annotations

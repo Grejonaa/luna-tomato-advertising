@@ -1,4 +1,3 @@
-
 # Notice
 
 The evaluator and orbit database files in this supplement originate from the
@@ -14,3 +13,4 @@ applicable use conditions remain those of the challenge provider.
 
 The software license included with the source repository is reproduced in
 `LICENSE`. The archived result files are computational outputs.
+

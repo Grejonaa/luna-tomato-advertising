@@ -1,4 +1,3 @@
-
 """Shared utilities for the two simulated-annealing search stages."""
 
 from __future__ import annotations

@@ -1,4 +1,3 @@
-
 """Validate the reported solution files with the official SpOC 4 evaluator."""
 
 from __future__ import annotations

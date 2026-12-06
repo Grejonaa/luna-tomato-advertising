@@ -1,4 +1,3 @@
-
 # Computational Supplement
 
 This archive contains the code, data, reported solutions, and figure-generation
@@ -79,3 +78,4 @@ The orbit databases and evaluator originate from the European Space Agency
 SpOC 4 Luna Tomato Advertising challenge. See `NOTICE.md` and `data/README.md`
 for provenance and usage notes. No external downloads are required after the
 conda environment has been created.
+

@@ -1,4 +1,3 @@
-
 """Stage 2 fixed-budget simulated annealing for fleet compression."""
 
 from __future__ import annotations
