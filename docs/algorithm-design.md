@@ -137,9 +137,14 @@ This prevents an unsuccessful optimization run from overwriting a previously val
 
 The existing best solution is preserved when a new candidate does not satisfy the feasibility constraint or does not improve the objective.
 
+
 ## 6. Experimental Results
 
-The best feasible solution found during the experiments contains:
+The optimization experiments explored different strategies for improving spacecraft configurations.
+
+The final experimental pipeline produced a candidate with 36 spacecraft and an MSE of approximately 0.19299. This candidate did not satisfy the required feasibility threshold of 0.05.
+
+The project also includes the N34 configuration reported in the original ESA SpOC 4 computational supplement.
 
 | Metric | Result |
 |---|---:|
@@ -149,8 +154,10 @@ The best feasible solution found during the experiments contains:
 | Feasibility threshold | 0.05 |
 | Feasible | True |
 
-Additional experiments investigated whether the fleet could be reduced to 33 spacecraft. The tested 33-spacecraft candidate achieved an MSE of approximately 0.05572, which exceeds the required threshold.
+The N34 decision vector was directly compared with the original trajectory result and confirmed to be numerically identical.
 
-Therefore, the 34-spacecraft configuration remains the best feasible result obtained in the conducted experiments.
+An additional experiment investigated a 33-spacecraft configuration, but its MSE of approximately 0.05572 exceeded the required threshold.
 
-The result is based on the experiments performed and does not establish a mathematical proof of global optimality.
+Therefore, N34 remains the best feasible configuration considered in this project. Its inclusion is based on the original computational supplement and independent validation, not a claim that the project's own experimental algorithms independently generated it.
+
+These results do not establish a mathematical proof of global optimality.
